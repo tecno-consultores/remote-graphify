@@ -8,7 +8,6 @@ if [[ "${EUID}" -eq 0 ]]; then
 	exit 1
 fi
 
-clear
 CURRENT_DATE="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 BUILDER_NAME="container-builder"
 
