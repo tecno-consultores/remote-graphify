@@ -11,8 +11,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH="/usr/local/bin:$PATH"
 
 WORKDIR /app
-
-RUN apt-get update && \
+USER root
+RUN mkdir -p /var/lib/apt/lists/partial && apt-get update && \
     apt-get -y dist-upgrade && \
     apt-get -y install --no-install-recommends --no-install-suggests curl ca-certificates && \
     apt-get clean && \
