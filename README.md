@@ -1,5 +1,7 @@
 # Remote Graphify Server
 
+ [![Descargas de Docker](https://img.shields.io/docker/pulls/sinfallas/remote-graphify?style=flat&logo=docker&color=blue)](https://hub.docker.com/r/sinfallas/remote-graphify)
+
 A containerized implementation of [Graphify](https://github.com/Graphify-Labs/graphify) exposing a Model Context Protocol (MCP) server over HTTP/SSE. This image is designed to be easily consumed by autonomous agents (like Hermes) via Docker Compose.
 
 ## Features
