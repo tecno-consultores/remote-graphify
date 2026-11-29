@@ -17,7 +17,7 @@ RUN mkdir -p /var/lib/apt/lists/partial && apt-get update && \
     apt-get -y install --no-install-recommends --no-install-suggests curl ca-certificates && \
     apt-get clean && \
     apt-get -y autoremove && \
-    rm -rf /var/lib/{apt,dpkg,cache,log} /var/cache/* /var/log/apt/* /tmp/*
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/*
 
 ARG GRAPHIFYY_VERSION=""
 ARG GRAPHIFYY_EXTRAS="mcp,neo4j,falkordb,pdf,watch,svg,leiden,office,google,postgres,kimi,ollama,bedrock,anthropic,gemini,openai,chinese,sql,pascal,dm,terraform,ocaml,commonlisp,robot,vbnet,r,erlang,solidity"
@@ -25,7 +25,11 @@ RUN mkdir -p /opt/uv-tools && \
     uv tool install --no-cache "graphifyy[${GRAPHIFYY_EXTRAS}]${GRAPHIFYY_VERSION}" && \
     printf '#!/bin/sh\nif [ "${1:-}" = "serve" ]; then\n  shift\n  exec /usr/local/bin/graphify-mcp "$@"\nfi\nexec /usr/local/bin/graphify "$@"\n' > /usr/local/bin/graphifyy && \
     chmod +x /usr/local/bin/graphifyy && \
-    chmod -R a+rX /opt/uv-tools
+    chmod -R a+rX /opt/uv-tools /usr/local/bin && \
+    chown -R 10001:10001 /app
+
+ENV HOME=/tmp
+USER 10001:10001
 
 EXPOSE 8080
 

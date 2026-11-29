@@ -15,6 +15,7 @@ services:
     container_name: graphify
     pull_policy: always
     restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"
     security_opt:
       - no-new-privileges:true
     command: graphify-mcp /app/graphify-out/graph.json --transport http --host 0.0.0.0 --port 8080
@@ -23,6 +24,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
+      - HOME=/tmp
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
       - GRAPHIFY_OLLAMA_KEEP_ALIVE=10
 #      - OLLAMA_MODEL=
