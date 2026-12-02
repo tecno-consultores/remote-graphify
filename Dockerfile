@@ -1,8 +1,11 @@
 ARG BASE_VERSION=latest
 FROM sinfallas/base-python-uv:${BASE_VERSION}
 
-LABEL org.opencontainers.image.authors="Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)" \
-      org.opencontainers.image.description="Servidor API de Graphify optimizado con UV" \
+LABEL org.opencontainers.image.title="sinfallas/remote-graphify" \
+      org.opencontainers.image.authors="Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)" \
+      org.opencontainers.image.description="Non-root multi-language AST Knowledge Graph extractor and Graphify MCP HTTP/SSE server" \
+      org.opencontainers.image.source="https://github.com/tecno-consultores/remote-graphify" \
+      org.opencontainers.image.url="https://hub.docker.com/r/sinfallas/remote-graphify" \
       org.opencontainers.image.licenses="GPL-2.0-only"
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -36,7 +39,7 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD curl -s http://127.0.0.1:8080/mcp -m 2 >/dev/null || exit 1
 
-CMD ["graphify-mcp", "/app/graphify-out/graph.json", "--transport", "http", "--host", "0.0.0.0", "--port", "8080"]
+ARG BUILD_DATE=""
+LABEL org.opencontainers.image.created="${BUILD_DATE}"
 
-ARG BUILD_DATE
-LABEL org.opencontainers.image.created=$BUILD_DATE
+CMD ["graphify-mcp", "/app/graphify-out/graph.json", "--transport", "http", "--host", "0.0.0.0", "--port", "8080"]
