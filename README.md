@@ -8,19 +8,19 @@
 
 ## 1. Purpose and Technical Summary
 
-`sinfallas/remote-graphify` is a non-root (`10001:10001`), multi-architecture (`linux/amd64`, `linux/arm64`) AST Knowledge Graph extractor and **Graphify MCP** HTTP/SSE server built on top of `sinfallas/base-python-uv:latest`. It pre-bakes `graphifyy` via `uv tool install` into `/opt/uv-tools` (zero runtime downloads) and supports offline AST extraction (`--network none --read-only`) across polyglot repositories (Python, TypeScript, Go, C#, Java, Rust, Dart, and more).
+`sinfallas/remote-graphify` is a non-root (`10001:10001`), multi-architecture (`linux/amd64`, `linux/arm64`) AST Knowledge Graph extractor and **Graphify MCP** HTTP/SSE server built directly on slim `python:3.15-slim-trixie` via a multi-stage `uv` builder (decoupled from heavy QA/LLM/OCR/compiler layers). It pre-bakes `graphifyy` via `uv tool install` into `/opt/uv-tools` (zero runtime downloads) and supports offline AST extraction (`--network none --read-only`) across polyglot repositories (Python, TypeScript, Go, C#, Java, Rust, Dart, and more).
 
 ## 2. Supported Tags and Architectures
 
 | Tag | Base Image | Architectures | Notes / Channel |
 | :--- | :--- | :--- | :--- |
-| `latest` | `sinfallas/base-python-uv:latest` | `linux/amd64`, `linux/arm64` | Pre-baked `graphify`, `graphifyy`, and `graphify-mcp` HTTP/SSE server |
+| `latest` | `python:3.15-slim-trixie` (multi-stage `uv` builder) | `linux/amd64`, `linux/arm64` | Pre-baked `graphify`, `graphifyy`, and `graphify-mcp` HTTP/SSE server |
 
 ## 3. Preinstalled Binaries and `graphifyy` Extras
 
 * **CLI & MCP Entrypoints:** `graphify`, `graphify-mcp`, and wrapper `graphifyy` (`/usr/local/bin/`, world-executable `a+rX`).
 * **Preinstalled 28 `graphifyy` Extras:** `mcp`, `neo4j`, `falkordb`, `pdf`, `watch`, `svg`, `leiden`, `office`, `google`, `postgres`, `kimi`, `ollama`, `bedrock`, `anthropic`, `gemini`, `openai`, `chinese`, `sql`, `pascal`, `dm`, `terraform`, `ocaml`, `commonlisp`, `robot`, `vbnet`, `r`, `erlang`, `solidity`.
-* **System Utilities:** `curl`, `ca-certificates`, plus inherited `sinfallas/base-python-uv` Python 3.15 runtime.
+* **System Utilities:** `curl`, `ca-certificates`, `git`, `libgomp1`, and clean Python 3.15 runtime (build-only compilers and system `pip` excluded from final image).
 
 ## 4. Environment Variables, Ports, Permissions, and HEALTHCHECK
 

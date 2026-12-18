@@ -1,3 +1,9 @@
+2026-12-18 — Slim Standalone Base & Hardened Compose
+- Decouple Dockerfile from sinfallas/base-python-uv:latest to a clean multi-stage python:3.15-slim-trixie + ghcr.io/astral-sh/uv builder, removing unused QA/LLM/OCR/compiler/cosign layers (~1 GB lighter) and pruning ensurepip/_bundled + system pip from runtime.
+- Update docker-bake.hcl (PY_VERSION, BASE_RUNTIME_DISTRO, UV_VERSION) and README.md.
+- Harden docker-compose.yml: bind MCP port to 127.0.0.1:8080:8080, add read_only: true, cap_drop: [ALL], and tmpfs /tmp.
+- Restore executable permission (+x) on build.sh.
+
 * commit 3ef7224b76536c4007545d03a91cc4aa5a8fbfd2 (HEAD -> main)
 | Author: Jesus Palencia <sinfallas@gmail.com>
 | Date:   Mon Nov 9 23:32:22 2026 -0400

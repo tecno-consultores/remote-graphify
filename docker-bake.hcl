@@ -2,7 +2,15 @@ variable "IMAGE_NAME" {
   default = "sinfallas/remote-graphify"
 }
 
-variable "BASE_VERSION" {
+variable "PY_VERSION" {
+  default = "3.15"
+}
+
+variable "BASE_RUNTIME_DISTRO" {
+  default = "slim-trixie"
+}
+
+variable "UV_VERSION" {
   default = "latest"
 }
 
@@ -27,8 +35,10 @@ target "_common" {
   dockerfile = "Dockerfile"
   pull       = true
   args = {
-    BASE_VERSION = BASE_VERSION
-    BUILD_DATE   = BUILD_DATE != "" ? BUILD_DATE : timestamp()
+    PY_VERSION          = PY_VERSION
+    BASE_RUNTIME_DISTRO = BASE_RUNTIME_DISTRO
+    UV_VERSION          = UV_VERSION
+    BUILD_DATE          = BUILD_DATE != "" ? BUILD_DATE : timestamp()
   }
 }
 
