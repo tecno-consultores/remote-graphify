@@ -4,7 +4,10 @@ All notable changes to `sinfallas/remote-graphify` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - 2026-12-18
+## [1.1.0] - 2026-12-31
+
+### Added
+- Added standalone Docker Hub overview (`DOCKERHUB.md`).
 
 ### Changed
 - Decoupled `Dockerfile` from `sinfallas/base-python-uv:latest` to a clean multi-stage `python:3.15-slim-trixie` + `ghcr.io/astral-sh/uv` builder (~1 GB lighter, excluding unused QA/LLM/OCR/compiler/cosign layers and pruning `ensurepip/_bundled` + system `pip`).
